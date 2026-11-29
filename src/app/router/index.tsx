@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { createHashRouter, Navigate, RouterProvider } from 'react-router-dom'
 
 import { MainLayout } from '@/app/layouts/MainLayout'
+import { RouteErrorFallback } from '@/app/router/RouteErrorFallback'
 
 const TracksPage = lazy(() => import('@/pages/TracksPage'))
 const TrackDetailPage = lazy(() => import('@/pages/TrackDetailPage'))
@@ -15,6 +16,7 @@ const router = createHashRouter([
   {
     path: '/',
     element: <MainLayout />,
+    errorElement: <RouteErrorFallback />,
     children: [
       { index: true, element: <Navigate to="/tracks" replace /> },
       { path: 'tracks', element: <TracksPage /> },
