@@ -105,6 +105,7 @@ export class AudiusMusicRepository implements IMusicRepository {
     const endpoint = isSearch ? '/tracks/search' : '/tracks/trending'
     const response = await fetchJson<AudiusResponse<AudiusTrackDto[]>>(apiUrl(endpoint, query))
     const mapped = response.data.map(mapTrack)
+    // Публічний ендпоінт /tracks/search в Audius API ігнорує query-параметр genre на стороні сервера
     const filtered =
       isSearch && params.genre && params.genre !== 'All'
         ? mapped.filter((track) => track.genre.toLowerCase() === params.genre?.toLowerCase())
